@@ -77,6 +77,12 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 @media(max-width:520px){nav{flex-wrap:wrap;gap:6px 14px}nav a{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:760px){.paper{grid-template-columns:1fr;gap:24px;padding:24px}.paper-thumb{width:min(220px,70%)}}
+.intro{margin-bottom:40px}
+.ai-note{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;margin:0 0 64px;padding:24px 30px 26px;background:#f6f1e6;border:1px solid rgba(168,129,44,.28);border-left:2px solid var(--gold);border-radius:2px}
+.ai-note .ai-mark{font-family:var(--serif);font-size:30px;line-height:1;color:var(--gold);padding-top:4px}
+.ai-note .ai-lbl{display:block;font-family:var(--display);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.ai-note p{margin:0;font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ink-soft)}
+@media(max-width:600px){.ai-note{grid-template-columns:1fr;gap:10px;padding:20px 20px 22px;margin-bottom:48px}}
 </style></head><body>
 <nav><a href="../index.html">← HOSANNA IN EXCELSIS</a><span><a href="../revista/">REVISTA</a>&nbsp;&nbsp;&nbsp;<a href="../index.html#recursos">RECURSOS</a></span></nav>
 <header class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="in">
@@ -92,6 +98,12 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <p>Cada estudio se ofrece en PDF, para leer en línea o descargar.</p>
 </div>
 </div>
+
+<aside class="ai-note" aria-labelledby="ai-note-lbl">
+<div class="ai-mark" aria-hidden="true">✦</div>
+<div><span class="ai-lbl" id="ai-note-lbl">Nota sobre el uso de inteligencia artificial</span>
+<p>Los estudios de esta sección se elaboran con el apoyo de herramientas de inteligencia artificial para la investigación, la organización de fuentes y la redacción. Actualmente utilizamos indistintamente o en conjunto Claude Opus 5.6, GPT-6.3 Astra y Google Gemini Helium, siempre bajo dirección, revisión y criterio personal, y en fidelidad al Magisterio de la Iglesia.</p></div>
+</aside>
 
 <section class="sec" id="temas">
 <div class="kicker" style="color:var(--gold)">TEMAS</div>
