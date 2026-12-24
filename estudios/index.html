@@ -109,10 +109,10 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <div class="kicker" style="color:var(--gold)">TEMAS</div>
 <h2>Los temas principales</h2><div class="rule"></div>
 <div class="topics" id="topics" role="group" aria-label="Filtrar estudios por tema">
-<button class="topic" type="button" data-topic="todos" aria-pressed="true"><span class="t-num">✦</span><span class="t-name">Todos</span><span class="t-desc">Todos los estudios publicados.</span><span class="t-count" data-count="todos">3 estudios</span></button>
+<button class="topic" type="button" data-topic="todos" aria-pressed="true"><span class="t-num">✦</span><span class="t-name">Todos</span><span class="t-desc">Todos los estudios publicados.</span><span class="t-count" data-count="todos">4 estudios</span></button>
 <button class="topic" type="button" data-topic="predestinacion" aria-pressed="false"><span class="t-num">I</span><span class="t-name">Predestinación</span><span class="t-desc">El designio eterno de Dios y la libertad de la criatura.</span><span class="t-count" data-count="predestinacion">2 estudios</span></button>
-<button class="topic" type="button" data-topic="justificacion" aria-pressed="false"><span class="t-num">II</span><span class="t-name">Justificación</span><span class="t-desc">Cómo Dios hace justo al pecador por medio de su gracia.</span><span class="t-count" data-count="justificacion">1 estudio</span></button>
-<button class="topic" type="button" data-topic="gracia" aria-pressed="false"><span class="t-num">III</span><span class="t-name">Gracia</span><span class="t-desc">El auxilio divino y la cooperación de la libertad humana.</span><span class="t-count" data-count="gracia">3 estudios</span></button>
+<button class="topic" type="button" data-topic="justificacion" aria-pressed="false"><span class="t-num">II</span><span class="t-name">Justificación</span><span class="t-desc">Cómo Dios hace justo al pecador por medio de su gracia.</span><span class="t-count" data-count="justificacion">2 estudios</span></button>
+<button class="topic" type="button" data-topic="gracia" aria-pressed="false"><span class="t-num">III</span><span class="t-name">Gracia</span><span class="t-desc">El auxilio divino y la cooperación de la libertad humana.</span><span class="t-count" data-count="gracia">4 estudios</span></button>
 </div>
 </section>
 
@@ -120,6 +120,19 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <div class="kicker" style="color:var(--gold)">DOCUMENTOS</div>
 <h2 id="papers-title">Todos los estudios</h2><div class="rule"></div>
 <div class="papers" id="papers">
+<article class="paper" data-topics="gracia justificacion">
+<a class="paper-thumb" href="pdf/ni-pelagiano-ni-molinista.pdf" target="_blank" rel="noopener" aria-label="Leer el PDF: Ni pelagiano ni molinista"><img src="ni-pelagiano-ni-molinista-p1.jpg" alt="Primera página del estudio Ni pelagiano ni molinista" width="510" height="660" loading="lazy"></a>
+<div class="paper-body">
+<div class="paper-meta">Estudio · 24 dic 2026 · 8 páginas · PDF</div>
+<h3><a href="pdf/ni-pelagiano-ni-molinista.pdf" target="_blank" rel="noopener">Ni pelagiano ni molinista</a></h3>
+<p class="sub">Qué dicen de verdad las fuentes duales</p>
+<div class="tags"><span class="tag">Gracia</span><span class="tag">Justificación</span></div>
+<p class="desc">¿Son las fuentes duales una forma de pelagianismo o de molinismo? El estudio repasa lo que la Iglesia condenó en Pelagio y en el semipelagianismo, muestra por qué las fuentes duales de W. Matthews Grant y la creación personal total de Matava no caen en esos errores, y explica en qué se distinguen de Molina.</p>
+<div class="actions">
+<a class="btn" href="pdf/ni-pelagiano-ni-molinista.pdf" target="_blank" rel="noopener">LEER PDF →</a>
+<a class="btn-alt" href="pdf/ni-pelagiano-ni-molinista.pdf" download="Ni pelagiano ni molinista.pdf">DESCARGAR PDF</a>
+</div>
+</div></article>
 <article class="paper" data-topics="gracia predestinacion">
 <a class="paper-thumb" href="pdf/por-que-no-soy-baneciano.pdf" target="_blank" rel="noopener" aria-label="Leer el PDF: ¿Por qué no soy bañeciano?"><img src="por-que-no-soy-baneciano-p1.jpg" alt="Primera página del estudio ¿Por qué no soy bañeciano?" width="510" height="660" loading="lazy"></a>
 <div class="paper-body">
@@ -171,6 +184,19 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <script>
 // Para añadir un estudio nuevo: copie el PDF a estudios/pdf/ y agregue una entrada aquí.
 window.ESTUDIOS = [
+  {
+    slug: "ni-pelagiano-ni-molinista",
+    title: "Ni pelagiano ni molinista",
+    subtitle: "Qué dicen de verdad las fuentes duales",
+    date: "2026-12-24",
+    pages: 8,
+    topics: ["gracia", "justificacion"],
+    description: "¿Son las fuentes duales una forma de pelagianismo o de molinismo? El estudio repasa lo que la Iglesia condenó en Pelagio y en el semipelagianismo, muestra por qué las fuentes duales de W. Matthews Grant y la creación personal total de Matava no caen en esos errores, y explica en qué se distinguen de Molina.",
+    note: "",
+    pdf: "pdf/ni-pelagiano-ni-molinista.pdf",
+    thumb: "ni-pelagiano-ni-molinista-p1.jpg",
+    downloadName: "Ni pelagiano ni molinista.pdf"
+  },
   {
     slug: "por-que-no-soy-baneciano",
     title: "¿Por qué no soy bañeciano?",
