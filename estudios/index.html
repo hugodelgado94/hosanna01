@@ -109,10 +109,10 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <div class="kicker" style="color:var(--gold)">TEMAS</div>
 <h2>Los temas principales</h2><div class="rule"></div>
 <div class="topics" id="topics" role="group" aria-label="Filtrar estudios por tema">
-<button class="topic" type="button" data-topic="todos" aria-pressed="true"><span class="t-num">✦</span><span class="t-name">Todos</span><span class="t-desc">Todos los estudios publicados.</span><span class="t-count" data-count="todos">4 estudios</span></button>
-<button class="topic" type="button" data-topic="predestinacion" aria-pressed="false"><span class="t-num">I</span><span class="t-name">Predestinación</span><span class="t-desc">El designio eterno de Dios y la libertad de la criatura.</span><span class="t-count" data-count="predestinacion">2 estudios</span></button>
+<button class="topic" type="button" data-topic="todos" aria-pressed="true"><span class="t-num">✦</span><span class="t-name">Todos</span><span class="t-desc">Todos los estudios publicados.</span><span class="t-count" data-count="todos">5 estudios</span></button>
+<button class="topic" type="button" data-topic="predestinacion" aria-pressed="false"><span class="t-num">I</span><span class="t-name">Predestinación</span><span class="t-desc">El designio eterno de Dios y la libertad de la criatura.</span><span class="t-count" data-count="predestinacion">3 estudios</span></button>
 <button class="topic" type="button" data-topic="justificacion" aria-pressed="false"><span class="t-num">II</span><span class="t-name">Justificación</span><span class="t-desc">Cómo Dios hace justo al pecador por medio de su gracia.</span><span class="t-count" data-count="justificacion">2 estudios</span></button>
-<button class="topic" type="button" data-topic="gracia" aria-pressed="false"><span class="t-num">III</span><span class="t-name">Gracia</span><span class="t-desc">El auxilio divino y la cooperación de la libertad humana.</span><span class="t-count" data-count="gracia">4 estudios</span></button>
+<button class="topic" type="button" data-topic="gracia" aria-pressed="false"><span class="t-num">III</span><span class="t-name">Gracia</span><span class="t-desc">El auxilio divino y la cooperación de la libertad humana.</span><span class="t-count" data-count="gracia">5 estudios</span></button>
 </div>
 </section>
 
@@ -120,6 +120,19 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <div class="kicker" style="color:var(--gold)">DOCUMENTOS</div>
 <h2 id="papers-title">Todos los estudios</h2><div class="rule"></div>
 <div class="papers" id="papers">
+<article class="paper" data-topics="gracia predestinacion">
+<a class="paper-thumb" href="pdf/cabe-la-tpc-en-santo-tomas.pdf" target="_blank" rel="noopener" aria-label="Leer el PDF: ¿Cabe la TPC en santo Tomás?"><img src="cabe-la-tpc-en-santo-tomas-p1.jpg" alt="Primera página del estudio ¿Cabe la TPC en santo Tomás?" width="510" height="660" loading="lazy"></a>
+<div class="paper-body">
+<div class="paper-meta">Estudio · 25 dic 2026 · 9 páginas · PDF</div>
+<h3><a href="pdf/cabe-la-tpc-en-santo-tomas.pdf" target="_blank" rel="noopener">¿Cabe la TPC en santo Tomás?</a></h3>
+<p class="sub">Una lectura de los textos</p>
+<div class="tags"><span class="tag">Gracia</span><span class="tag">Predestinación</span></div>
+<p class="desc">¿Es la premoción física la única lectura posible de santo Tomás? El estudio examina sus textos sobre la moción divina, el libre albedrío, la voluntad de salvar a todos y la predestinación, y muestra que la creación personal total (TPC) de Matava y las fuentes duales de Grant surgen de leerlos desde su doctrina de la creación.</p>
+<div class="actions">
+<a class="btn" href="pdf/cabe-la-tpc-en-santo-tomas.pdf" target="_blank" rel="noopener">LEER PDF →</a>
+<a class="btn-alt" href="pdf/cabe-la-tpc-en-santo-tomas.pdf" download="Cabe la TPC en santo Tomas.pdf">DESCARGAR PDF</a>
+</div>
+</div></article>
 <article class="paper" data-topics="gracia justificacion">
 <a class="paper-thumb" href="pdf/ni-pelagiano-ni-molinista.pdf" target="_blank" rel="noopener" aria-label="Leer el PDF: Ni pelagiano ni molinista"><img src="ni-pelagiano-ni-molinista-p1.jpg" alt="Primera página del estudio Ni pelagiano ni molinista" width="510" height="660" loading="lazy"></a>
 <div class="paper-body">
@@ -184,6 +197,19 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <script>
 // Para añadir un estudio nuevo: copie el PDF a estudios/pdf/ y agregue una entrada aquí.
 window.ESTUDIOS = [
+  {
+    slug: "cabe-la-tpc-en-santo-tomas",
+    title: "¿Cabe la TPC en santo Tomás?",
+    subtitle: "Una lectura de los textos",
+    date: "2026-12-25",
+    pages: 9,
+    topics: ["gracia", "predestinacion"],
+    description: "¿Es la premoción física la única lectura posible de santo Tomás? El estudio examina sus textos sobre la moción divina, el libre albedrío, la voluntad de salvar a todos y la predestinación, y muestra que la creación personal total (TPC) de Matava y las fuentes duales de Grant surgen de leerlos desde su doctrina de la creación.",
+    note: "",
+    pdf: "pdf/cabe-la-tpc-en-santo-tomas.pdf",
+    thumb: "cabe-la-tpc-en-santo-tomas-p1.jpg",
+    downloadName: "Cabe la TPC en santo Tomas.pdf"
+  },
   {
     slug: "ni-pelagiano-ni-molinista",
     title: "Ni pelagiano ni molinista",
