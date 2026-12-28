@@ -109,8 +109,8 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <div class="kicker" style="color:var(--gold)">TEMAS</div>
 <h2>Los temas principales</h2><div class="rule"></div>
 <div class="topics" id="topics" role="group" aria-label="Filtrar estudios por tema">
-<button class="topic" type="button" data-topic="todos" aria-pressed="true"><span class="t-num">✦</span><span class="t-name">Todos</span><span class="t-desc">Todos los estudios publicados.</span><span class="t-count" data-count="todos">7 estudios</span></button>
-<button class="topic" type="button" data-topic="gracia-y-predestinacion" aria-pressed="false"><span class="t-num">I</span><span class="t-name">Gracia y Predestinación</span><span class="t-desc">El auxilio divino, el designio eterno de Dios y la libertad de la criatura.</span><span class="t-count" data-count="gracia-y-predestinacion">7 estudios</span></button>
+<button class="topic" type="button" data-topic="todos" aria-pressed="true"><span class="t-num">✦</span><span class="t-name">Todos</span><span class="t-desc">Todos los estudios publicados.</span><span class="t-count" data-count="todos">8 estudios</span></button>
+<button class="topic" type="button" data-topic="gracia-y-predestinacion" aria-pressed="false"><span class="t-num">I</span><span class="t-name">Gracia y Predestinación</span><span class="t-desc">El auxilio divino, el designio eterno de Dios y la libertad de la criatura.</span><span class="t-count" data-count="gracia-y-predestinacion">8 estudios</span></button>
 <button class="topic" type="button" data-topic="justificacion" aria-pressed="false"><span class="t-num">II</span><span class="t-name">Justificación</span><span class="t-desc">Cómo Dios hace justo al pecador por medio de su gracia.</span><span class="t-count zero" data-count="justificacion">0 estudios</span></button>
 </div>
 </section>
@@ -119,6 +119,19 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <div class="kicker" style="color:var(--gold)">DOCUMENTOS</div>
 <h2 id="papers-title">Todos los estudios</h2><div class="rule"></div>
 <div class="papers" id="papers">
+<article class="paper" data-topics="gracia-y-predestinacion">
+<a class="paper-thumb" href="causar-desde-la-nada.html" aria-label="Leer el estudio: Causar desde la nada"><img src="causar-desde-la-nada-p1.jpg" alt="Primera página del estudio Causar desde la nada" width="510" height="660" loading="lazy"></a>
+<div class="paper-body">
+<div class="paper-meta">Estudio · 27 dic 2026 · 6 páginas · PDF</div>
+<h3><a href="causar-desde-la-nada.html">Causar desde la nada</a></h3>
+<p class="sub">La clave para entender cómo Dios mueve la voluntad</p>
+<div class="tags"><span class="tag">Gracia y Predestinación</span></div>
+<p class="desc">¿Cómo puede Dios mover mi voluntad sin empujarla? A muchos les parece imposible. Si Dios quiere que yo elija A y no B, tendrá que poner algo en mí que me lleve a A. ¿Qué otra cosa podría hacer?</p>
+<div class="actions">
+<a class="btn" href="causar-desde-la-nada.html">LEER ESTUDIO →</a>
+<a class="btn-alt" href="pdf/causar-desde-la-nada.pdf" download="Causar desde la nada.pdf">DESCARGAR PDF</a>
+</div>
+</div></article>
 <article class="paper" data-topics="gracia-y-predestinacion">
 <a class="paper-thumb" href="textos-de-santo-tomas-predestinacion-no-determinista.html" aria-label="Leer el estudio: Textos de santo Tomás que parecen favorecer una predestinación no determinista"><img src="textos-de-santo-tomas-predestinacion-no-determinista-p1.jpg" alt="Primera página del estudio Textos de santo Tomás que parecen favorecer una predestinación no determinista" width="510" height="660" loading="lazy"></a>
 <div class="paper-body">
@@ -221,6 +234,20 @@ footer a{display:inline-block;color:var(--cgold);text-decoration:none;margin:6px
 <script>
 // Para añadir un estudio nuevo: copie el PDF a estudios/pdf/, cree la página HTML estudios/<slug>.html y agregue una entrada aquí.
 window.ESTUDIOS = [
+  {
+    slug: "causar-desde-la-nada",
+    title: "Causar desde la nada",
+    subtitle: "La clave para entender cómo Dios mueve la voluntad",
+    date: "2026-12-27",
+    pages: 6,
+    topics: ["gracia-y-predestinacion"],
+    description: "¿Cómo puede Dios mover mi voluntad sin empujarla? A muchos les parece imposible. Si Dios quiere que yo elija A y no B, tendrá que poner algo en mí que me lleve a A. ¿Qué otra cosa podría hacer?",
+    note: "",
+    pdf: "pdf/causar-desde-la-nada.pdf",
+    html: "causar-desde-la-nada.html",
+    thumb: "causar-desde-la-nada-p1.jpg",
+    downloadName: "Causar desde la nada.pdf"
+  },
   {
     slug: "textos-de-santo-tomas-predestinacion-no-determinista",
     title: "Textos de santo Tomás que parecen favorecer una predestinación no determinista",
