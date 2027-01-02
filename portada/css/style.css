@@ -1,0 +1,157 @@
+/* Apologética Católica · landing (hands) + menu. Self-contained: fonts and image are in ../fonts and ../img. */
+
+/* ---------- Fonts (latin subset, self-hosted; Open Font License, see README) ---------- */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:600 700;font-display:swap;src:url(../fonts/cinzel.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400 500;font-display:swap;src:url(../fonts/cormorant-garamond-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-semibold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/inter.woff2) format("woff2")}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1a1410}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:#7a4f1c}a:hover{color:#4f3110}
+:focus-visible{outline:2px solid #c9973f;outline-offset:3px}
+
+/* The whole page is one screen: the landing (hands) and, after sliding down, the menu. */
+.stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;overflow:clip;background:#1a1410}
+
+/* ---------- Animations ---------- */
+@keyframes g-kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes g-spark{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+@keyframes g-streak{0%,100%{opacity:.25;transform:scaleX(.6)}50%{opacity:.75;transform:scaleX(1)}}
+@keyframes g-cue{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(9px);opacity:1}}
+
+/* ---------- Landing ---------- */
+.hero{position:absolute;inset:0;z-index:1;outline:none}
+.hero-kb{position:absolute;inset:0;animation:g-kenburns 28s ease-in-out infinite alternate}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%}
+.spark-wrap{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px}
+.spark{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,rgba(255,252,238,.98) 0%,rgba(255,228,155,.65) 18%,rgba(255,200,110,.2) 45%,transparent 70%);mix-blend-mode:screen;animation:g-spark 4.5s ease-in-out infinite}
+.streak{position:absolute;left:50%;top:50%;width:520px;height:3px;margin:-1.5px 0 0 -260px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,244,210,.9),transparent);mix-blend-mode:screen;animation:g-streak 4.5s ease-in-out infinite}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.6) 0%,rgba(20,14,8,0) 22%,rgba(20,14,8,0) 44%,rgba(20,14,8,.55) 62%,rgba(20,14,8,.85) 82%,rgba(20,14,8,.94) 100%)}
+.hero-text{position:relative;height:100%}
+.hero-head{max-width:1280px;margin:0 auto;padding:22px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;color:#fbf4e4}
+.brand-name{font:600 17px/1.1 "Cinzel",serif;letter-spacing:.12em}
+.hero-foot{position:absolute;left:0;right:0;bottom:50px;padding:0 32px}
+.hero-row{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px}
+.hero-title{margin:0;font:600 clamp(44px,7vw,104px)/.98 "Cinzel",serif;letter-spacing:.02em;color:#fdf7ea;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+.hero-verse{margin:20px 0 0;max-width:620px;font:italic 400 26px/1.38 "Cormorant Garamond",serif;color:rgba(253,247,234,.94)}
+.hero-ref{margin:10px 0 0;font:600 12px/1 "Cinzel",serif;letter-spacing:.24em;color:#e9c77d}
+.credit{text-align:right;font:500 12px/1.6 "Inter",sans-serif;color:rgba(253,247,234,.78)}
+.credit-title{margin:0;font:italic 500 18px/1.3 "Cormorant Garamond",serif;color:#fdf7ea}
+.credit p{margin:2px 0 0}
+.cue{display:flex;flex-direction:column;align-items:center;gap:8px;margin:26px auto 0;padding:6px 14px;min-height:44px;border:0;background:none;cursor:pointer;color:rgba(251,244,228,.78);font:600 11px/1 "Cinzel",serif;letter-spacing:.32em;animation:g-cue 2.2s ease-in-out infinite}
+.cue:hover,.cue:focus-visible{color:#fdf7ea}
+
+/* ---------- Menu ---------- */
+.menu{position:absolute;inset:0;z-index:2;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f4ecdc}
+/* Backdrop: sticky, one screen tall, so it stays behind the content while the menu scrolls */
+.menu-bg{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;overflow:hidden;pointer-events:none}
+.menu-blur{position:absolute;inset:0;background:url(../img/creacion-de-adan-manos.jpg) 50% 50%/cover;filter:blur(46px) saturate(1.1);opacity:.5}
+.menu-veil{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(255,250,238,.55),rgba(244,236,220,.9) 70%)}
+.menu-inner{position:relative;max-width:1240px;margin:0 auto;padding:22px 32px 44px;color:#2b2118}
+.menu-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.menu-brand{display:flex;align-items:center;gap:12px}
+.menu-brand .brand-name{font-size:16px;color:#2b2118}
+.menu-nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font:500 14px/1 "Inter",sans-serif}
+.menu-nav a{text-decoration:none;color:#4a3b2c;padding:12px 0}
+.menu-nav a:hover{color:#8a5420}
+.intro{margin-top:40px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.kicker{margin:0;font:600 12px/1 "Cinzel",serif;letter-spacing:.34em;color:#8a5420}
+.intro h2{margin:12px 0 0;font:600 clamp(36px,5vw,62px)/1.02 "Cormorant Garamond",serif;color:#2b2118}
+.intro-text{margin:0;max-width:400px;font-size:16px;line-height:1.6;color:#5a4a3a}
+
+/* Six panels: the active one widens to show its description. */
+.acc{margin-top:30px;display:flex;gap:12px;height:440px;padding:0;list-style:none}
+.acc li{display:flex;flex:1 1 0;min-width:0;transition:flex-grow .65s cubic-bezier(.2,.8,.2,1)}
+.acc li.is-active{flex-grow:2.3}
+.panel{position:relative;overflow:hidden;display:flex;flex-direction:column;width:100%;padding:22px 18px 20px;border-radius:22px;text-decoration:none;color:#2b2118;background:linear-gradient(170deg,#fcf8f0 0%,#f2e9da 100%);border:1px solid rgba(168,116,44,.16);box-shadow:0 2px 10px rgba(90,65,30,.04);transition:box-shadow .4s ease,border-color .4s ease}
+.acc li:nth-child(2) .panel{background:linear-gradient(170deg,#fbf6ec 0%,#f1e7d6 100%)}
+.acc li:nth-child(3) .panel{background:linear-gradient(170deg,#fcf7ee 0%,#f2e9d9 100%)}
+.acc li:nth-child(4) .panel{background:linear-gradient(170deg,#fbf7ef 0%,#efe7d8 100%)}
+.acc li:nth-child(5) .panel{background:linear-gradient(170deg,#fcf6ed 0%,#f1e6d5 100%)}
+.acc li:nth-child(6) .panel{background:linear-gradient(170deg,#fbf6ee 0%,#f0e6d6 100%)}
+.acc li.is-active .panel{border-color:rgba(168,116,44,.42);box-shadow:0 18px 40px rgba(90,65,30,.10)}
+.panel-frame{position:absolute;inset:8px;border-radius:16px;border:1px solid rgba(168,116,44,.14);pointer-events:none}
+.panel-glow{position:absolute;left:50%;top:38%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(214,170,90,.12),transparent 65%)}
+.panel-top{position:relative;display:flex;align-items:center;justify-content:space-between;font:600 13px/1 "Cinzel",serif;letter-spacing:.22em;color:#8a5420}
+.panel-go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(168,116,44,.32)}
+.emblem{position:relative;display:block;width:104px;height:104px;margin:34px auto 0;fill:none;stroke:#a8742c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+.panel:hover .emblem,.panel:focus-visible .emblem{transform:scale(1.06);filter:drop-shadow(0 0 14px rgba(196,150,70,.28))}
+.panel-title{position:relative;margin-top:auto;font:600 16px/1.15 "Cinzel",serif;white-space:nowrap;transition:font-size .4s ease}
+.acc li.is-active .panel-title{font-size:25px}
+.panel-more{position:relative;display:block;overflow:hidden;max-height:0;opacity:0;transform:translateY(10px);transition:opacity .45s ease .12s,transform .45s ease .12s,max-height .45s ease}
+.acc li.is-active .panel-more{max-height:140px;opacity:1;transform:none}
+.panel-text{display:block;margin-top:10px;font-size:15px;line-height:1.55;color:#5a4a3a}
+.panel-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:600 13px/1 "Inter",sans-serif;color:#8a5420}
+
+/* Quick links under the panels */
+.chips{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.chip{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:18px;text-decoration:none;color:#2b2118;background:rgba(255,252,245,.7);border:1px solid rgba(160,110,40,.18);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:border-color .3s ease,transform .3s ease}
+a.chip:hover{border-color:rgba(160,110,40,.6);transform:translateY(-2px)}
+.chip-ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(168,116,44,.12);color:#8a5420}
+.chip-label{display:block;font:600 11px/1 "Inter",sans-serif;letter-spacing:.14em;color:#8a5420}
+.chip-value{display:block;margin-top:6px;font:600 15px/1.3 "Inter",sans-serif;color:#2b2118}
+
+/* The flash of light between the landing and the menu */
+.flash{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fffdf6 0%,#fbf4e4 55%,#f4ecdc 100%);opacity:0}
+
+/* ---------- Phones ---------- */
+@media (max-width:760px){
+  .hero-head,.hero-foot,.menu-inner{padding-left:18px;padding-right:18px}
+  .hero-verse{font-size:22px}
+  .credit{text-align:left}
+  .acc{flex-direction:column;height:auto}
+  .acc li,.acc li.is-active{flex:none}
+  .panel{min-height:170px}
+  .panel-title,.acc li.is-active .panel-title{font-size:22px}
+  .panel-more{opacity:1;transform:none;max-height:none}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .hero-kb,.spark,.streak,.cue{animation:none}
+  .acc li,.panel,.panel-more,.emblem,.panel-title,.chip{transition:none}
+}
+.menu-foot{margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:13px;color:#8a7a66}
+.menu-foot a{color:#8a5420;text-decoration:none}.menu-foot a:hover{text-decoration:underline}
+/* Mission (bottom of the menu) */
+.mission{margin-top:56px;padding:40px 44px;border-radius:26px;background:linear-gradient(170deg,rgba(252,248,240,.85),rgba(242,233,218,.85));border:1px solid rgba(168,116,44,.18);display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;scroll-margin-top:24px}
+.mission h2{margin:12px 0 0;font:600 clamp(32px,4vw,48px)/1.05 "Cormorant Garamond",serif;color:#2b2118}
+.mission h2 em{font-style:italic;font-weight:500;color:#8a5420}
+.mission-text{margin:16px 0 0;font-size:16px;line-height:1.7;color:#5a4a3a}
+.pillars{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pillars li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:rgba(255,253,248,.7);border:1px solid rgba(168,116,44,.14)}
+.pillars b{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(168,116,44,.4);font:600 13px/1 "Cinzel",serif;color:#8a5420}
+.pillars h3{margin:0;font:700 15px/1.2 "Cinzel",serif;letter-spacing:.06em;color:#2b2118}
+.pillars span{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:#5a4a3a}
+@media (max-width:760px){.mission{grid-template-columns:1fr;padding:28px 22px;gap:24px;margin-top:36px}}
+
+/* ---------- Latest videos ---------- */
+.videos{margin-top:56px}
+.videos[hidden]{display:none}
+.videos-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.videos h2{margin:8px 0 0;font:600 40px/1.1 "Cormorant Garamond",serif;color:#2b2118}
+.videos-more{font:600 14px/1.4 "Inter",sans-serif;text-decoration:none}
+.vgrid{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.vcard{display:block;height:100%;overflow:hidden;border-radius:18px;text-decoration:none;color:#2b2118;background:rgba(255,252,245,.7);border:1px solid rgba(160,110,40,.18);transition:transform .3s ease,border-color .3s ease}
+.vcard:hover{color:#2b2118;border-color:rgba(160,110,40,.6);transform:translateY(-2px)}
+.vthumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vcard time{display:block;padding:14px 18px 0;font:500 12px/1.4 "Inter",sans-serif;color:#8a5420}
+.vcard h3{margin:0;padding:6px 18px 18px;font:600 15px/1.4 "Inter",sans-serif}
+@media (max-width:760px){.videos{margin-top:36px}.videos h2{font-size:32px}}
+@media (prefers-reduced-motion:reduce){.vcard{transition:none}}
+
+/* ---------- Medium widths: keep the panel titles (longest: "Herramientas") from being cut off ---------- */
+@media (min-width:1001px) and (max-width:1240px){
+  .panel{padding-left:12px;padding-right:12px}
+  .panel-title{font-size:1.15vw}
+}
+@media (min-width:761px) and (max-width:1000px){
+  .acc{display:grid;grid-template-columns:repeat(3,1fr);height:auto}
+  .panel{min-height:270px}
+  .panel-title,.acc li.is-active .panel-title{font-size:20px}
+  .panel-more,.acc li.is-active .panel-more{max-height:none;opacity:1;transform:none}
+}

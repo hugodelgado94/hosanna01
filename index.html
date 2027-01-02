@@ -1,560 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Academia Hosanna in Excelsis · Recursos para enseñar la fe católica</title>
-<meta name="description" content="Centro de recursos en español para la enseñanza de la fe católica: videos, diapositivas, podcast, revista, imágenes y estudios teológicos.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --night:#050a1c; --navy:#0a1330;
-  --cgold:#d9b25f; --cgold-l:#f3dc9c; --cgold-d:#8f7133;
-  --ivory:#efe8d6; --mute:#a9b0c8;
-  --paper:#faf8f3; --paper-2:#f3efe6;
-  --ink:#14182b; --ink-soft:#4a4f66; --line:rgba(20,24,43,.14);
-  --gold:#a8812c; --gold-soft:#c9a650;
-  --display:'Cinzel',Georgia,serif;
-  --serif:'Cormorant Garamond','Times New Roman',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --max:1160px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);font-weight:300;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-:focus-visible{outline:2px solid var(--cgold);outline-offset:4px}
-.gold-text{background:linear-gradient(120deg,var(--cgold-d),var(--cgold-l) 40%,var(--cgold) 60%,var(--cgold-d));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* NAV (cosmic) */
-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:.9rem clamp(1rem,4vw,3rem);
-  background:linear-gradient(#050a1cf0,#050a1cc0);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #d9b25f33}
-.nbrand{display:flex;align-items:center;gap:.7rem;font-family:var(--display);letter-spacing:.14em;font-size:.82rem;color:var(--cgold-l)}
-.nbrand svg{width:34px;height:34px;flex:none}
-.links{display:flex;gap:1.8rem;list-style:none;font-family:var(--display);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
-.links a{color:var(--mute);padding:.3rem 0;border-bottom:1px solid transparent;transition:.3s}
-.links a:hover{color:var(--cgold-l);border-color:var(--cgold)}
-.burger{display:none;background:none;border:1px solid #d9b25f66;color:var(--cgold);width:42px;height:38px;border-radius:4px;font-size:1.2rem;cursor:pointer}
-
-/* SKY: hero + horizon */
-.sky{position:relative;overflow:hidden;color:var(--ivory);
-  background:
-    radial-gradient(ellipse 70% 30% at 50% 100%,rgba(243,220,156,.38),transparent 70%),
-    radial-gradient(ellipse at 50% -10%,#1a2a66 0%,transparent 55%),
-    linear-gradient(180deg,#050a1c 0%,#07102a 40%,#101c44 68%,#3a3f6e 88%,#9b8a80 100%)}
-#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
-  -webkit-mask-image:linear-gradient(#000 0,#000 50%,transparent 92%);mask-image:linear-gradient(#000 0,#000 50%,transparent 92%)}
-.hero{position:relative;z-index:1;min-height:calc(88vh - 66px);display:grid;place-items:center;text-align:center;padding:4rem 1.2rem 3rem}
-.cosmos{position:absolute;left:50%;top:50%;width:min(130vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.9;pointer-events:none;
-  -webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
-.ring{transform-origin:300px 300px;animation:spin linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-inner{position:relative;max-width:820px}
-.sun{width:56px;height:56px;margin:0 auto 1.1rem;display:block;filter:drop-shadow(0 0 12px #d9b25f80)}
-.eyebrow{font-size:.74rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);font-weight:500}
-.hero .eyebrow{font-family:var(--display);color:var(--cgold);letter-spacing:.4em;margin-bottom:1.3rem}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(2.1rem,6.4vw,4.6rem);line-height:1.1;letter-spacing:.04em;text-shadow:0 0 40px #d9b25f40}
-h1 small{display:block;font-size:.42em;letter-spacing:.34em;font-weight:400;margin-top:.8rem}
-.lead{margin:1.8rem auto 2.4rem;max-width:620px;color:#d6d2c6;font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.5rem);font-style:italic;line-height:1.5}
-.btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;font-family:var(--display);letter-spacing:.18em;font-size:.76rem;text-transform:uppercase;padding:1rem 2rem;border:1px solid var(--cgold);color:var(--cgold-l);border-radius:2px;transition:.35s}
-.btn.solid{background:linear-gradient(135deg,var(--cgold),var(--cgold-d));color:var(--night);font-weight:700}
-.btn:hover{box-shadow:0 0 28px #d9b25f66;transform:translateY(-2px)}
-
-/* gold horizon arc: the light world rising over the night sky */
-.horizon{position:relative;z-index:2;height:clamp(110px,16vw,190px)}
-.horizon::before{content:"";position:absolute;left:50%;top:clamp(40px,6vw,70px);width:max(180%,1100px);height:620px;transform:translateX(-50%);border-radius:50%;
-  background:var(--paper);border-top:1px solid var(--cgold-l);
-  box-shadow:0 -2px 14px rgba(243,220,156,.8),0 -14px 60px rgba(217,178,95,.5),inset 0 18px 40px -18px rgba(217,178,95,.35)}
-
-/* SECTIONS (clean) */
-section{padding:clamp(72px,10vw,120px) 0}
-#recursos{padding-top:clamp(24px,4vw,48px)}
-.head{text-align:center;max-width:640px;margin:0 auto 64px}
-.head h2,.mission h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,4.5vw,3.3rem);line-height:1.1;margin:16px 0 18px}
-.head p{color:var(--ink-soft)}
-.rule{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;color:var(--gold)}
-.rule::before,.rule::after{content:"";width:64px;height:1px;background:var(--line)}
-.rule svg{width:14px;height:14px}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.card{position:relative;background:var(--paper);padding:52px 40px 44px;display:flex;flex-direction:column;transition:background .45s;overflow:hidden}
-.card::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-.card:hover{background:#fff}
-.card:hover::before{transform:scaleX(1)}
-.card .num{position:absolute;top:22px;right:26px;font-family:var(--serif);font-size:1rem;color:var(--gold-soft);letter-spacing:.1em}
-.icon{width:58px;height:58px;margin-bottom:30px;color:var(--ink);transition:color .4s,transform .5s}
-.card:hover .icon{color:var(--gold);transform:translateY(-4px)}
-.card h3{font-family:var(--serif);font-weight:600;font-size:1.85rem;line-height:1.1;margin-bottom:12px}
-.card p{font-size:.95rem;color:var(--ink-soft);flex:1}
-.more{margin-top:28px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;display:inline-flex;gap:10px;align-items:center;color:var(--ink);transition:color .3s}
-.more i{display:inline-block;width:26px;height:1px;background:currentColor;position:relative;transition:width .4s}
-.more i::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
-.card:hover .more i{width:44px}.card:hover .more{color:var(--gold)}
-
-/* MISSION */
-.mission-wrap{background:var(--paper-2);position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mission-wrap .bg{position:absolute;right:-8%;top:50%;width:620px;max-width:90vw;transform:translateY(-50%);pointer-events:none}
-.mission{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
-.mission h2 em{font-style:italic;color:var(--gold);font-weight:400}
-.mission p{color:var(--ink-soft);margin-bottom:20px;max-width:540px}
-.pillars{list-style:none;border-top:1px solid var(--line)}
-.pillars li{padding:26px 0;border-bottom:1px solid var(--line);display:flex;gap:22px;align-items:baseline}
-.pillars b{font-family:var(--serif);font-size:1.9rem;font-weight:500;color:var(--gold);min-width:42px}
-.pillars h4{font-family:var(--serif);font-size:1.45rem;font-weight:600}
-.pillars span{display:block;font-size:.9rem;color:var(--ink-soft)}
-
-/* QUOTE */
-.verse{text-align:center;padding:clamp(72px,10vw,110px) 28px}
-.verse .mark{font-family:var(--serif);font-size:5rem;line-height:.5;color:var(--gold-soft);height:36px}
-.verse blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.35;max-width:780px;margin:0 auto}
-.verse cite{display:block;margin-top:22px;font-style:normal;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
-
-/* FOOTER */
-footer{background:var(--paper-2);border-top:1px solid var(--line);padding:80px 0 36px}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:56px;margin-bottom:60px}
-.fbrand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.25rem;font-weight:600;margin-bottom:16px}
-.fbrand svg{width:28px;height:28px;flex:none}
-.foot p{color:var(--ink-soft);font-size:.92rem;max-width:340px}
-.foot h5{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px}
-.foot ul{list-style:none}
-.foot li{margin-bottom:9px;font-size:.92rem}
-.foot li a{color:var(--ink-soft);transition:color .3s}.foot li a:hover{color:var(--ink)}
-.legal{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft)}
-.legal em{font-family:var(--serif);font-size:1rem}
-
-/* REVEAL: only hidden when JS runs; JS also force-reveals after a timeout */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js .reveal.in{opacity:1;transform:none}
-
-@media(max-width:980px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .mission{grid-template-columns:1fr;gap:48px}
-  .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
-}
-@media(max-width:860px){
-  .burger{display:block}
-  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#050a1cf5;border-bottom:1px solid #d9b25f33;max-height:0;overflow:hidden;transition:max-height .4s}
-  .links.open{max-height:360px}
-  .links a{display:block;padding:1rem 1.5rem}
-}
-@media(max-width:720px){
-  .wrap{padding:0 20px}
-  .grid{grid-template-columns:1fr}
-  .card{padding:44px 26px 36px}
-  .foot{grid-template-columns:1fr;gap:40px}
-  .head{margin-bottom:44px}
-  .nbrand{font-size:.74rem;letter-spacing:.1em}
-  .hero .eyebrow{letter-spacing:.28em;font-size:.68rem}
-  .btn{padding:.95rem 1.5rem}
-}
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .js .reveal{opacity:1;transform:none}
-}
-
-/* MATTER & FORM: cards sketch in as "materia", take "forma" on hover/focus/in-view */
-.card{--ease:cubic-bezier(.2,.7,.2,1);box-shadow:inset 0 0 0 1px rgba(168,129,44,.38);transition:background .6s var(--ease),box-shadow .6s var(--ease)}
-.card .icon{color:var(--gold-soft);opacity:.5;transition:color .6s var(--ease),transform .6s var(--ease),opacity .6s var(--ease)}
-.card .icon :is(path,rect,circle,line,ellipse,polyline,polygon){stroke-dasharray:100 100;stroke-dashoffset:66;transition:stroke-dashoffset .6s var(--ease)}
-.card h3,.card p,.card .more{color:#555a72;transition:color .6s var(--ease)}
-.card .num{opacity:.6;transition:opacity .6s var(--ease)}
-.card .more i{opacity:.6;transition:width .4s,opacity .6s var(--ease)}
-.card:is(:hover,:focus-visible,:focus-within,.is-formed){background:#fff;box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 34px rgba(201,166,80,.2),0 0 22px rgba(201,166,80,.22)}
-.card:is(:hover,:focus-visible,:focus-within,.is-formed){z-index:1}
-.card:is(:hover,:focus-visible,:focus-within,.is-formed) .icon{color:var(--gold);opacity:1}
-.card:is(:hover,:focus-visible,:focus-within,.is-formed) .icon :is(path,rect,circle,line,ellipse,polyline,polygon){stroke-dashoffset:0}
-.card:is(:hover,:focus-visible,:focus-within,.is-formed) h3{color:var(--ink)}
-.card:is(:hover,:focus-visible,:focus-within,.is-formed) p{color:var(--ink-soft)}
-.card:is(:hover,:focus-visible,:focus-within,.is-formed) .more{color:var(--gold)}
-.card:is(:hover,:focus-visible,:focus-within,.is-formed) .num,.card:is(:hover,:focus-visible,:focus-within,.is-formed) .more i{opacity:1}
-.card:is(:focus-visible,:focus-within,.is-formed)::before{transform:scaleX(1)}
-.card:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
-@media (prefers-reduced-motion:reduce){
-  .card,.card *{transition:none!important}
-  .card{background:#fff;box-shadow:inset 0 0 0 1px var(--gold)}
-  .card .icon{color:var(--gold);opacity:1}
-  .card .icon :is(path,rect,circle,line,ellipse,polyline,polygon){stroke-dashoffset:0}
-  .card h3{color:var(--ink)}.card p{color:var(--ink-soft)}.card .num,.card .more i{opacity:1}
-}
-
-/* LIVING COSMOS + CREATION SCROLL */
-.sky{background:
-    radial-gradient(ellipse at 50% -10%,#1a2a66 0%,transparent 55%),
-    linear-gradient(180deg,#050a1c 0%,#07102a 60%,#050a1c 100%)}
-.horizon{display:none}
-.creation{position:relative;height:140vh;background:linear-gradient(180deg,#050a1c 0%,#a9a8b8 45%,var(--paper) 80%)}
-.creation .stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:0 1.2rem}
-.creation .dawn{position:absolute;inset:0;background:#050a1c;opacity:0}
-.creation .glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(243,220,156,.9),rgba(243,220,156,0) 70%);opacity:0}
-.creation .fiat{position:relative;color:var(--ink)}
-.creation .fiat h2{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,9vw,6rem);letter-spacing:.12em;line-height:1.1;text-shadow:0 0 28px rgba(217,178,95,.7),0 0 70px rgba(217,178,95,.4)}
-.creation .fiat .ref{display:block;font-family:var(--serif);font-size:1.2rem;color:var(--gold);letter-spacing:.2em;margin-top:.4rem}
-.creation .fiat p{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3vw,1.9rem);color:var(--ink-soft);margin-top:.8rem}
-.js .creation{background:color-mix(in srgb,var(--paper) calc(var(--l,0)*100%),#050a1c)}
-.js .creation .dawn{opacity:calc(1 - var(--l,0))}
-.js .creation .glow{opacity:var(--g,0)}
-.js .creation .fiat{opacity:var(--f,0);transform:scale(calc(.96 + .04*var(--f,0)))}
-@media(prefers-reduced-motion:reduce){
-  .creation{height:auto;background:linear-gradient(180deg,#050a1c 0%,#a9a8b8 30%,var(--paper) 65%)}
-  .creation .stage{position:relative;height:auto;padding:22vh 1.2rem 14vh}
-  .js .creation{background:linear-gradient(180deg,#050a1c 0%,#a9a8b8 30%,var(--paper) 65%)}
-  .js .creation .dawn,.js .creation .glow{opacity:0}
-  .js .creation .fiat{opacity:1;transform:none}
-}
-
-/* ÚLTIMOS VIDEOS */
-#videos{padding-top:0}
-.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.vcard{display:flex;flex-direction:column;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(168,129,44,.38);transition:background .5s,box-shadow .5s}
-.vcard:hover,.vcard:focus-visible{background:#fff;box-shadow:inset 0 0 0 1px var(--gold),0 0 22px rgba(201,166,80,.22);z-index:1}
-.vcard .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b1026}
-.vcard .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-.vcard:hover .th img{transform:scale(1.04)}
-.vcard .th::after{content:"";position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:rgba(11,16,38,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23c9a650'/%3E%3C/svg%3E") center/14px no-repeat}
-.vcard .tx{padding:22px 24px 26px}
-.vcard time{font-family:var(--display);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.vcard h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.2;margin-top:8px;color:var(--ink)}
-.vmore{text-align:center;margin-top:44px}
-.vmore .btn{color:var(--gold);border-color:var(--gold)}
-.vmore small{display:block;margin-top:16px;color:var(--ink-soft);font-size:.9rem}
-.vmore small a{color:var(--gold)}
-@media(max-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.vgrid{grid-template-columns:1fr}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apologética Católica · Hosanna in Excelsis</title>
+<meta name="description" content="Recursos en español para enseñar y defender la fe católica: herramientas, diapositivas, podcast, revista, imágenes y estudios.">
+<meta name="theme-color" content="#1a1410">
+<link rel="preload" href="portada/img/creacion-de-adan-manos.jpg" as="image">
+<link rel="stylesheet" href="portada/css/style.css">
 </head>
 <body>
+<div class="stage" id="stage">
 
-<nav>
-  <a href="#inicio" class="nbrand" aria-label="Academia Hosanna in Excelsis">
-    <svg viewBox="0 0 40 40" fill="none" stroke="#d9b25f" stroke-width="1.4" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="10"/><path d="M20 3v34M3 20h34"/><circle cx="20" cy="20" r="2.5" fill="#d9b25f"/></svg>
-    <span>HOSANNA IN EXCELSIS</span>
-  </a>
-  <button class="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
-  <ul class="links">
-    <li><a href="#inicio">Inicio</a></li>
-    <li><a href="#recursos">Recursos</a></li>
-    <li><a href="revista/">Revista</a></li>
-    <li><a href="#mision">Misión</a></li>
-    <li><a id="mailc" href="#contacto">hugo.delgado [arroba] mail.grokbot.com</a></li>
-  </ul>
-</nav>
+  <!-- ===== Landing: the hands of God and Adam. Scroll / swipe down (or the cue) dives into the menu. ===== -->
+  <section class="hero" id="hero" aria-label="Entrada" tabindex="-1">
+    <div class="hero-kb">
+      <img class="hero-img" id="heroImg" src="portada/img/creacion-de-adan-manos.jpg" alt="Detalle de La creación de Adán de Miguel Ángel: la mano de Dios se extiende hacia la mano de Adán" width="1700" height="850">
+    </div>
+    <div class="spark-wrap" id="spark" aria-hidden="true"><div class="spark"></div></div>
+    <div class="streak" id="streak" aria-hidden="true"></div>
+    <div class="hero-shade" id="heroShade" aria-hidden="true"></div>
 
-<div class="sky" id="inicio">
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <header class="hero">
-    <svg class="cosmos" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-      <defs><radialGradient id="glow"><stop offset="0" stop-color="#f3dc9c" stop-opacity=".35"/><stop offset="1" stop-color="#f3dc9c" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="300" cy="300" r="120" fill="url(#glow)"/>
-      <g stroke="#d9b25f">
-        <circle cx="300" cy="300" r="290" stroke-opacity=".18"/>
-        <circle cx="300" cy="300" r="250" stroke-opacity=".25" stroke-dasharray="2 8"/>
-        <circle cx="300" cy="300" r="210" stroke-opacity=".3"/>
-        <circle cx="300" cy="300" r="170" stroke-opacity=".3" stroke-dasharray="1 5"/>
-        <circle cx="300" cy="300" r="130" stroke-opacity=".38"/>
-        <circle cx="300" cy="300" r="90" stroke-opacity=".4"/>
-        <circle cx="300" cy="300" r="50" stroke-opacity=".5"/>
-      </g>
-      <g class="ring" style="animation-duration:240s" stroke="#d9b25f" stroke-opacity=".35">
-        <polygon points="300,50 516.5,425 83.5,425"/><polygon points="300,550 83.5,175 516.5,175"/>
-      </g>
-      <g class="ring" style="animation-duration:160s;animation-direction:reverse" fill="#f3dc9c">
-        <circle cx="300" cy="90" r="5"/><circle cx="300" cy="510" r="3.5"/><circle cx="90" cy="300" r="4"/>
-      </g>
-      <g class="ring" style="animation-duration:90s" fill="#d9b25f">
-        <circle cx="300" cy="130" r="4"/><circle cx="470" cy="300" r="3"/>
-      </g>
-      <g class="ring" style="animation-duration:50s;animation-direction:reverse" fill="#f3dc9c">
-        <circle cx="300" cy="170" r="3"/><circle cx="130" cy="300" r="3"/>
-      </g>
-      <g class="ring" style="animation-duration:30s" fill="#fff">
-        <circle cx="300" cy="210" r="2.5"/>
-      </g>
-    </svg>
-    <div class="hero-inner">
-      <svg class="sun" viewBox="0 0 56 56" fill="none" stroke="#f3dc9c" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="28" cy="28" r="9" fill="#d9b25f" fill-opacity=".35"/>
-        <path d="M28 4v10M28 42v10M4 28h10M42 28h10M11 11l7 7M38 38l7 7M45 11l-7 7M18 38l-7 7"/>
-        <path d="M28 12v4M28 40v4M12 28h4M40 28h4" stroke-opacity=".6"/>
-      </svg>
-      <p class="eyebrow">Academia de la fe católica</p>
-      <h1><span class="gold-text">Hosanna in Excelsis</span><small class="gold-text">ACADEMIA</small></h1>
-      <p class="lead">«Los cielos proclaman la gloria de Dios.» Recursos para enseñar la fe con la claridad de la razón y la belleza del orden creado.</p>
-      <div class="btns">
-        <a class="btn solid" href="#recursos">Explorar recursos</a>
-        <a class="btn" href="#mision">Nuestra misión</a>
+    <div class="hero-text" id="heroText">
+      <header class="hero-head">
+        <span class="brand">
+          <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#e9c77d" stroke-width="1.5"/><path d="M20 9v22M13 16.5h14" stroke="#e9c77d" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span class="brand-name">APOLOGÉTICA CATÓLICA</span>
+        </span>
+      </header>
+      <div class="hero-foot">
+        <div class="hero-row">
+          <div>
+            <h1 class="hero-title">Hosanna in Excelsis</h1>
+            <blockquote class="hero-verse">«Pues en él vivimos, nos movemos y tenemos nuestro ser.»</blockquote>
+            <p class="hero-ref">HECHOS 17,28</p>
+          </div>
+          <div class="credit">
+            <p class="credit-title">La creación de Adán</p>
+            <p>Miguel Ángel · Capilla Sixtina · 1508–1512</p>
+          </div>
+        </div>
+        <button type="button" class="cue" id="cue" aria-label="Desliza hacia abajo para ver el menú">DESLIZA HACIA ABAJO<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       </div>
     </div>
-  </header>
-  <div class="horizon" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== Menu ===== -->
+  <section class="menu" id="menu" aria-label="Menú principal" tabindex="-1" style="opacity:0;pointer-events:none" inert>
+    <div class="menu-bg" aria-hidden="true"><div class="menu-blur"></div><div class="menu-veil"></div></div>
+    <!-- id="recursos": the inner pages link back to index.html#recursos -->
+    <div class="menu-inner" id="recursos">
+      <header class="menu-head">
+        <span class="menu-brand">
+          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#a8742c" stroke-width="1.5"/><path d="M20 9v22M13 16.5h14" stroke="#a8742c" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span class="brand-name">APOLOGÉTICA CATÓLICA</span>
+        </span>
+        <nav class="menu-nav" aria-label="Principal">
+          <a href="revista/">Revista</a>
+          <a href="#mision">Misión</a>
+          <a href="https://www.youtube.com/@HosannaInExcelsis" rel="noopener">YouTube</a>
+        </nav>
+      </header>
+
+      <div class="intro" id="menuHead">
+        <div>
+          <p class="kicker">BIENVENIDO</p>
+          <h2>¿Por dónde quiere empezar?</h2>
+        </div>
+        <p class="intro-text">Seis caminos para acercar la fe a niños, jóvenes y adultos, listos para el aula, la parroquia o el hogar.</p>
+      </div>
+
+      <ul class="acc" id="panels">
+        <li class="is-active"><a class="panel" href="diapositivas/">
+          <span class="panel-frame" aria-hidden="true"></span><span class="panel-glow" aria-hidden="true"></span>
+          <span class="panel-top"><span>I</span><span class="panel-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+          <svg class="emblem" viewBox="0 0 96 96" aria-hidden="true"><path d="M18 16h60a3 3 0 0 1 3 3v35a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3zM48 25v24M40 32h16M48 57v17M36 80l12-6 12 6"/></svg>
+          <span class="panel-title">Diapositivas</span>
+          <span class="panel-more"><span class="panel-text">Diapositivas del programa Hosanna in Excelsis, listas para clase.</span><span class="panel-cta">Ver diapositivas →</span></span>
+        </a></li>
+        <li><a class="panel" href="estudios/">
+          <span class="panel-frame" aria-hidden="true"></span><span class="panel-glow" aria-hidden="true"></span>
+          <span class="panel-top"><span>II</span><span class="panel-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+          <svg class="emblem" viewBox="0 0 96 96" aria-hidden="true"><path d="M24 16h36a8 8 0 0 1 8 8v58H32a8 8 0 0 1-8-8zM24 24a8 8 0 0 1 8-8M34 34h24M34 44h24M34 54h16M84 8q-22 20-26 48l-2 10M84 8q-6 26-24 46"/></svg>
+          <span class="panel-title">Estudios</span>
+          <span class="panel-more"><span class="panel-text">Estudios en PDF sobre la predestinación, la justificación y la gracia.</span><span class="panel-cta">Leer los estudios →</span></span>
+        </a></li>
+        <li><a class="panel" href="revista/">
+          <span class="panel-frame" aria-hidden="true"></span><span class="panel-glow" aria-hidden="true"></span>
+          <span class="panel-top"><span>III</span><span class="panel-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+          <svg class="emblem" viewBox="0 0 96 96" aria-hidden="true"><path d="M12 26q18-7 36 2q18-9 36-2v48q-18-6-36 2q-18-8-36-2zM48 28v48M20 37q10-3 20 1M20 47q10-3 20 1M20 57q10-3 20 1M56 38q10-4 20-1M56 48q10-4 20-1M64 74v14l4-4l4 4V73"/></svg>
+          <span class="panel-title">Revista</span>
+          <span class="panel-more"><span class="panel-text">La revista Hosanna in Excelsis: teología y apologética.</span><span class="panel-cta">Leer la revista →</span></span>
+        </a></li>
+        <li><a class="panel" href="imagenes.html">
+          <span class="panel-frame" aria-hidden="true"></span><span class="panel-glow" aria-hidden="true"></span>
+          <span class="panel-top"><span>IV</span><span class="panel-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+          <svg class="emblem" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 86V36a28 28 0 0 1 56 0v50zM26 86V38a22 22 0 0 1 44 0v48M48 28a13 13 0 1 1 0 26a13 13 0 1 1 0-26M48 35a6 6 0 1 1 0 12a6 6 0 1 1 0-12M34 80q14-24 28 0M48 8v6M45 11h6"/></svg>
+          <span class="panel-title">Imágenes</span>
+          <span class="panel-more"><span class="panel-text">Arte sacro, láminas e infografías para la oración y la clase.</span><span class="panel-cta">Ver imágenes →</span></span>
+        </a></li>
+        <li><a class="panel" href="podcast.html">
+          <span class="panel-frame" aria-hidden="true"></span><span class="panel-glow" aria-hidden="true"></span>
+          <span class="panel-top"><span>V</span><span class="panel-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+          <svg class="emblem" viewBox="0 0 96 96" aria-hidden="true"><path d="M40 16a8 8 0 0 1 16 0v26a8 8 0 0 1-16 0zM30 38a18 18 0 0 0 36 0M48 56v14M38 72h20M22 22q-8 13 0 26M74 22q8 13 0 26M14 16q-12 19 0 38M82 16q12 19 0 38"/></svg>
+          <span class="panel-title">Podcast</span>
+          <span class="panel-more"><span class="panel-text">Enseñanza, historias de santos y preguntas frecuentes de la fe.</span><span class="panel-cta">Escuchar →</span></span>
+        </a></li>
+        <li><a class="panel" href="herramientas/">
+          <span class="panel-frame" aria-hidden="true"></span><span class="panel-glow" aria-hidden="true"></span>
+          <span class="panel-top"><span>VI</span><span class="panel-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+          <svg class="emblem" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 78V30h9v38h38v10zM58 16v7M58 23L45 70M58 23l13 47M49 52h18M58 16a3 3 0 1 1 0 .01"/></svg>
+          <span class="panel-title">Herramientas</span>
+          <span class="panel-more"><span class="panel-text">Herramientas tecnológicas que facilitan el aprendizaje.</span><span class="panel-cta">Ver herramientas →</span></span>
+        </a></li>
+      </ul>
+
+      <div class="chips" id="chips">
+        <a class="chip" href="https://www.youtube.com/@HosannaInExcelsis" rel="noopener">
+          <span class="chip-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>
+          <span style="min-width:0"><span class="chip-label">YOUTUBE · HOSANNA IN EXCELSIS</span><span class="chip-value">Ver los últimos videos del canal</span></span>
+        </a>
+        <a class="chip" href="#mision">
+          <span class="chip-ico" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M9 1v20M2 7h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <span><span class="chip-label">NUESTRA MISIÓN</span><span class="chip-value">Verdad, Bondad y Belleza</span></span>
+        </a>
+      </div>
+
+      <!-- Latest videos: main.js fills this from data/videos.json and shows it only if there are videos -->
+      <section class="videos" id="videos" aria-labelledby="videosTitle" hidden>
+        <div class="videos-head">
+          <div>
+            <p class="kicker">YOUTUBE</p>
+            <h2 id="videosTitle">Últimos videos</h2>
+          </div>
+          <a class="videos-more" href="https://www.youtube.com/@HosannaInExcelsis" target="_blank" rel="noopener">Ver canal →</a>
+        </div>
+        <ul class="vgrid" id="vgrid"></ul>
+      </section>
+
+      <!-- Mission: text from the previous home page -->
+      <section class="mission" id="mision" aria-labelledby="misionTitle">
+        <div class="mission-main">
+          <p class="kicker">NUESTRA MISIÓN</p>
+          <h2 id="misionTitle">Verdad, <em>Bondad y Belleza</em></h2>
+          <p class="mission-text">En la Academia Hosanna in Excelsis enseñamos la verdad, mostramos la bondad de Dios, fuente de todo bien, y lo hacemos con belleza, como la Iglesia lo ha hecho por siglos en sus catedrales, su música, su arte y su liturgia. Nuestro material no es solo para apologistas: es también para catequistas, padres de familia, maestros y para todo el que desea conocer y amar mejor a Cristo y a su Iglesia, en quien la Verdad, el Bien y la Belleza tienen un rostro.</p>
+        </div>
+        <ul class="pillars">
+          <li><b>I</b><div><h3>Verdad</h3><span>Enseñamos y defendemos la fe con claridad, fe y razón unidas.</span></div></li>
+          <li><b>II</b><div><h3>Bondad</h3><span>Mostramos que Dios es bueno y fuente de todo bien.</span></div></li>
+          <li><b>III</b><div><h3>Belleza</h3><span>Lo hacemos con arte, siguiendo la tradición de la Iglesia.</span></div></li>
+        </ul>
+      </section>
+
+      <!-- "Contacto": main.js builds the e-mail address, so it never appears in the HTML (keeps spam bots out) -->
+      <p class="menu-foot" id="contacto"><a class="mail-link" href="#mision">Contacto</a><span aria-hidden="true">·</span><a href="greek-paradigms.html">Paradigmas griegos</a><span aria-hidden="true">·</span><a href="https://www.youtube.com/@HosannaInExcelsis" rel="noopener">YouTube</a><span aria-hidden="true">·</span><a href="https://x.com/hugdel" rel="noopener">X · @hugdel</a></p>
+    </div>
+  </section>
+
+  <div class="flash" id="flash" aria-hidden="true"></div>
 </div>
-
-<section class="creation" id="fiat-lux" aria-label="Fiat lux">
-  <div class="stage">
-    <div class="dawn" aria-hidden="true"></div>
-    <div class="glow" aria-hidden="true"></div>
-    <div class="fiat">
-      <h2>Fiat lux</h2>
-      <span class="ref">(Gn 1, 3)</span>
-      <p lang="es">Hágase la luz</p>
-    </div>
-  </div>
-</section>
-
-<main>
-  <section id="recursos">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="eyebrow">Biblioteca</p>
-        <h2>Todo lo que necesitas para catequizar</h2>
-        <p>Seis caminos para acercar la fe a niños, jóvenes y adultos, ordenados con claridad y listos para usar en el aula, la parroquia o el hogar.</p>
-        <div class="rule"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M7 0v14M2 5h10"/></svg></div>
-      </div>
-
-      <div class="grid">
-        <a class="card reveal" href="diapositivas/" style="--d:0s">
-          <span class="num">I</span>
-          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="100" x="6" y="10" width="52" height="34" rx="3"/><path pathLength="100" d="M32 44v8M22 58l10-6 10 6"/><path pathLength="100" d="M16 34l10-10 8 6 14-12"/></svg>
-          <h3>Diapositivas</h3>
-          <p>Selección de diapositivas del programa Hosanna in Excelsis.</p>
-          <span class="more">Ver diapositivas <i></i></span>
-        </a>
-        <a class="card reveal" href="podcast.html" style="--d:.08s">
-          <span class="num">II</span>
-          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="100" x="24" y="6" width="16" height="30" rx="8"/><path pathLength="100" d="M14 30a18 18 0 0036 0M32 48v10M23 58h18"/></svg>
-          <h3>Podcast</h3>
-          <p>Episodios para escuchar en el camino: enseñanza, historias de santos y preguntas frecuentes de la fe.</p>
-          <span class="more">Escuchar <i></i></span>
-        </a>
-        <a class="card reveal" href="revista/" style="--d:.16s">
-          <span class="num">III</span>
-          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M14 6h28l10 10v42H14z"/><path pathLength="100" d="M42 6v10h10"/><path pathLength="100" d="M22 28h22M22 36h22M22 44h14"/></svg>
-          <h3>Revista</h3>
-          <p>Aquí encontrará la revista Hosanna in Excelsis con contenido teológico y apologético.</p>
-          <span class="more">Leer la revista <i></i></span>
-        </a>
-        <a class="card reveal" href="estudios/" style="--d:0s">
-          <span class="num">IV</span>
-          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M32 16c-6-5-14-6-24-4v38c10-2 18-1 24 4 6-5 14-6 24-4V12c-10-2-18-1-24 4z"/><path pathLength="100" d="M32 16v38"/><path pathLength="100" d="M14 22c5-1 9 0 13 2M14 30c5-1 9 0 13 2M37 24c4-2 8-3 13-2M37 32c4-2 8-3 13-2"/></svg>
-          <h3>Estudios</h3>
-          <p>Estudios y documentos teológicos en PDF sobre la predestinación, la justificación y la gracia.</p>
-          <span class="more">Leer los estudios <i></i></span>
-        </a>
-        <a class="card reveal" href="imagenes.html" style="--d:.08s">
-          <span class="num">V</span>
-          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="100" x="6" y="10" width="52" height="44" rx="3"/><circle pathLength="100" cx="21" cy="25" r="5"/><path pathLength="100" d="M6 46l16-14 12 10 8-7 16 13"/></svg>
-          <h3>Imágenes</h3>
-          <p>Láminas, arte sacro e infografías para ilustrar los misterios de la fe y acompañar la oración.</p>
-          <span class="more">Ver imágenes <i></i></span>
-        </a>
-        <a class="card reveal" href="herramientas/" style="--d:.16s">
-          <span class="num">VI</span>
-          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="100" x="6" y="14" width="52" height="36" rx="3"/><circle pathLength="100" cx="32" cy="32" r="11"/><path pathLength="100" d="M29 27l9 5-9 5z"/></svg>
-          <h3>Herramientas</h3>
-          <p>Herramientas tecnológicas que facilitan el aprendizaje.</p>
-          <span class="more">Ver herramientas <i></i></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="videos">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="eyebrow">YouTube</p>
-        <h2>Últimos videos</h2>
-        <p>Lo más reciente de nuestro canal, Hosanna in Excelsis.</p>
-        <div class="rule"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M7 0v14M2 5h10"/></svg></div>
-      </div>
-      <div class="vgrid reveal" id="vgrid"></div>
-      <div class="vmore reveal">
-        <a class="btn" href="https://www.youtube.com/@HosannaInExcelsis" target="_blank" rel="noopener">Ver canal</a>
-        <small>Síganos también en X: <a href="https://x.com/hugdel" target="_blank" rel="noopener">@hugdel</a></small>
-      </div>
-    </div>
-  </section>
-  <script>
-  fetch('data/videos.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
-    const g=document.getElementById('vgrid'),e=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const vs=(d.videos||[]).slice(0,6);if(!vs.length){document.getElementById('videos').style.display='none';return}
-    g.innerHTML=vs.map(v=>`<a class="vcard" href="${e(v.url)}" target="_blank" rel="noopener"><span class="th"><img src="${e(v.thumb)}" alt="" loading="lazy"></span><span class="tx"><time datetime="${e(v.published)}">${new Date(v.published).toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})}</time><h3>${e(v.title)}</h3></span></a>`).join('');
-  }).catch(()=>{document.getElementById('videos').style.display='none'});
-  </script>
-
-  <div class="mission-wrap" id="mision">
-    <svg class="bg" viewBox="0 0 600 600" fill="none" stroke="#c9a650" aria-hidden="true">
-      <g stroke-width=".8" opacity=".5"><circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="130"/><path d="M300 10v580M10 300h580"/><polygon points="300,50 516.5,425 83.5,425" opacity=".6"/></g>
-    </svg>
-    <section>
-      <div class="wrap mission">
-        <div class="reveal">
-          <p class="eyebrow">Nuestra misión</p>
-          <h2>Verdad, <em>Bondad y Belleza</em></h2>
-          <p>En la Academia Hosanna in Excelsis enseñamos la verdad, mostramos la bondad de Dios, fuente de todo bien, y lo hacemos con belleza, como la Iglesia lo ha hecho por siglos en sus catedrales, su música, su arte y su liturgia. Nuestro material no es solo para apologistas: es también para catequistas, padres de familia, maestros y para todo el que desea conocer y amar mejor a Cristo y a su Iglesia, en quien la Verdad, el Bien y la Belleza tienen un rostro.</p>
-        </div>
-        <ul class="pillars reveal" style="--d:.15s">
-          <li><b>I</b><div><h4>Verdad</h4><span>Enseñamos y defendemos la fe con claridad, fe y razón unidas.</span></div></li>
-          <li><b>II</b><div><h4>Bondad</h4><span>Mostramos que Dios es bueno y fuente de todo bien.</span></div></li>
-          <li><b>III</b><div><h4>Belleza</h4><span>Lo hacemos con arte, siguiendo la tradición de la Iglesia.</span></div></li>
-        </ul>
-      </div>
-    </section>
-  </div>
-
-  <div class="verse reveal">
-    <div class="mark" aria-hidden="true">“</div>
-    <blockquote>La gracia no destruye la naturaleza, sino que la perfecciona.</blockquote>
-    <cite>Santo Tomás de Aquino · Suma Teológica, I, q. 1, a. 8, ad 2</cite>
-  </div>
-</main>
-
-<footer id="contacto">
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <div class="fbrand">
-          <svg viewBox="0 0 28 28" fill="none" stroke="#a8812c" stroke-width="1" aria-hidden="true"><circle cx="14" cy="14" r="12.5"/><path d="M14 6v16M9.5 11h9"/></svg>
-          Academia Hosanna in Excelsis
-        </div>
-        <p>Un hogar de recursos en español para enseñar y vivir la fe católica.</p>
-      </div>
-      <div>
-        <h5>Recursos</h5>
-        <ul>
-          <li><a href="diapositivas/">Diapositivas</a></li>
-          <li><a href="podcast.html">Podcast</a></li>
-          <li><a href="revista/">Revista</a></li>
-          <li><a href="estudios/">Estudios</a></li>
-          <li><a href="imagenes.html">Imágenes</a></li>
-          <li><a href="herramientas/">Herramientas</a></li><li><a href="greek-paradigms.html">Paradigmas griegos</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Academia</h5>
-        <ul>
-          <li><a href="#mision">Nuestra misión</a></li>
-          <li><a class="mailf" href="#contacto">Contacto</a></li>
-          <li><a href="#inicio">Volver arriba</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Síganos</h5>
-        <ul>
-          <li><a href="https://www.youtube.com/@HosannaInExcelsis" target="_blank" rel="noopener">YouTube · @HosannaInExcelsis</a></li>
-          <li><a href="https://x.com/hugdel" target="_blank" rel="noopener">X · @hugdel</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="legal">
-      <span>© <span id="year">2026</span> Academia Hosanna in Excelsis. Todos los derechos reservados.</span>
-      <em>Ad maiorem Dei gloriam</em>
-    </div>
-  </div>
-</footer>
-
-<script>
-document.documentElement.classList.add('js');
-(function(){var a=document.getElementById('mailc');if(a){var e=['hugo.delgado','mail.grokbot.com'].join('@');a.href='mailto:'+e;a.textContent=e;}document.querySelectorAll('.mailf').forEach(function(f){f.href='mailto:'+e;});})();
-
-// Living cosmos: 3 parallax layers of stars and gold spheres (scroll + mouse)
-(function(){
-  var sky=document.querySelector('.sky'),c=document.getElementById('stars'),x=c.getContext('2d');
-  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var w,h,items=[],visible=true,mx=0,my=0,tx=0,ty=0,sy=0;
-  var depth=[.25,.6,1];
-  function size(){
-    var d=Math.min(devicePixelRatio||1,2);
-    w=sky.clientWidth;h=sky.clientHeight;
-    c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
-    var n=Math.min(260,Math.floor(w*h/5500));
-    items=Array.from({length:n},function(_,i){
-      var L=i%3,sphere=Math.random()<.04;
-      return{x:Math.random()*w,y:Math.random()*h,L:L,sphere:sphere,
-        r:sphere?(Math.random()*5+4)*(.6+L*.3):(Math.random()*1.1+.2)*(.7+L*.3),
-        p:Math.random()*6.28,s:Math.random()*.02+.005,g:sphere||Math.random()<.25,
-        v:(Math.random()*.5+.5)*(.004+L*.006)}
-    });
-  }
-  function draw(t){
-    if(visible){
-      mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-      x.clearRect(0,0,w,h);
-      for(var i=0;i<items.length;i++){
-        var s=items[i],k=depth[s.L];
-        var px=((s.x+(rm?0:t*s.v)-mx*28*k)%w+w)%w;
-        var py=((s.y-(rm?0:sy*.12*k)-my*18*k)%h+h)%h;
-        x.globalAlpha=(s.sphere?.55:.35)+.45*Math.abs(Math.sin(s.p+t*s.s*.06));
-        if(s.sphere){
-          var g=x.createRadialGradient(px-s.r*.3,py-s.r*.3,0,px,py,s.r*2.2);
-          g.addColorStop(0,'#fff3c4');g.addColorStop(.35,'#d9b25f');g.addColorStop(1,'rgba(217,178,95,0)');
-          x.fillStyle=g;x.beginPath();x.arc(px,py,s.r*2.2,0,6.283);x.fill();
-        }else{
-          x.fillStyle=s.g?'#f3dc9c':'#dfe6ff';
-          x.beginPath();x.arc(px,py,s.r,0,6.283);x.fill();
-        }
-      }
-    }
-    if(!rm)requestAnimationFrame(draw);
-  }
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(sky);
-  addEventListener('resize',function(){size();if(rm)draw(0)});
-  if(!rm){
-    addEventListener('scroll',function(){sy=scrollY},{passive:true});
-    addEventListener('mousemove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-  }
-  size();rm?draw(0):requestAnimationFrame(draw);
-})();
-
-// Creation scroll: darkness to light, then Fiat lux
-(function(){
-  var z=document.querySelector('.creation');
-  if(!z||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var ticking=false;
-  function ss(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)}
-  function upd(){
-    ticking=false;
-    var r=z.getBoundingClientRect(),span=r.height-innerHeight;
-    var p=Math.min(1,Math.max(0,(-r.top+innerHeight*.5)/(span+innerHeight*.5)));
-    z.style.setProperty('--l',ss(.15,.7,p).toFixed(3));
-    z.style.setProperty('--g',(ss(.5,.75,p)*(1-ss(.8,1,p)*.6)).toFixed(3));
-    z.style.setProperty('--f',ss(.72,.9,p).toFixed(3));
-  }
-  function req(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
-})();
-
-// Reveal on scroll, with a guaranteed fallback so content is never stuck hidden
-(function(){
-  var els=document.querySelectorAll('.reveal');
-  function all(){els.forEach(function(el){el.classList.add('in')})}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-    },{threshold:.1,rootMargin:'0px 0px -30px 0px'});
-    els.forEach(function(el){io.observe(el)});
-    setTimeout(all,3500);
-  }else all();
-})();
-
-// Cards take form when in view on touch / narrow screens
-(function(){
-  var cards=document.querySelectorAll('.card');
-  if(!('IntersectionObserver' in window)||!matchMedia('(hover:none), (max-width:760px)').matches)return;
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){e.target.classList.toggle('is-formed',e.isIntersecting)});
-  },{threshold:.6});
-  cards.forEach(function(c){io.observe(c)});
-})();
-
-// Mobile menu
-var b=document.querySelector('.burger'),l=document.querySelector('.links');
-b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-l.addEventListener('click',function(){l.classList.remove('open');b.setAttribute('aria-expanded',false)});
-
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
+<script src="portada/js/main.js"></script>
 </body>
 </html>

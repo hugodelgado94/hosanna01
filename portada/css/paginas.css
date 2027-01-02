@@ -1,0 +1,175 @@
+/* Option G look for the inner pages. Each page keeps its own <style>; this file loads after it and
+   restyles it to match the home page (cream, brown, gold, rounded panels). The class on <html> says which kind of page it is:
+   pg-seccion (section pages) · pg-estudio (study articles) · pg-revista (magazine articles) · pg-causas (interactive lesson)
+   pg-mapa (mind-map viewer) · pg-visor (zoomable images) · pg-griego (Greek paradigms) */
+
+/* Own names, so they never mix with the Google Fonts versions most pages load */
+@font-face{font-family:"HE Cinzel";font-weight:600 700;font-display:swap;src:url(../fonts/cinzel.woff2) format("woff2")}
+@font-face{font-family:"HE Cormorant";font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-semibold.woff2) format("woff2")}
+@font-face{font-family:"HE Inter";font-weight:400 600;font-display:swap;src:url(../fonts/inter.woff2) format("woff2")}
+
+/* ---------- Palette: same variable names the pages already use ---------- */
+html[class*="pg-"]{
+  --night:#1a1410;--navy:#2b2118;--cgold:#e0b96c;--cgold-l:#f3dfae;--cgold-d:#8a5420;--ivory:#fbf4e4;--mute:#cbbba2;
+  --paper:#f6efe2;--paper-2:#f1e7d6;--ink:#2b2118;--ink-soft:#5a4a3a;--gold:#8a5420;--gold-soft:#b98a45;--line:rgba(160,110,40,.22);
+  --card:linear-gradient(170deg,#fcf8f0 0%,#f4ecdf 100%);--edge:rgba(168,116,44,.24);
+  background:#f6efe2}
+html[class*="pg-"] :focus-visible{outline-color:#c9973f}
+
+/* ---------- Cream page with the blurred fresco behind it, as in the home menu ---------- */
+.pg-seccion body,.pg-estudio body{background:transparent}
+.pg-seccion body::before,.pg-estudio body::before{content:"";position:fixed;inset:-60px;z-index:-2;background:url(../img/creacion-de-adan-manos.jpg) 50% 50%/cover;filter:blur(46px) saturate(1.1);opacity:.5}
+.pg-seccion body::after,.pg-estudio body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(250,245,235,.86),rgba(242,233,216,.92))}
+
+/* Top bar */
+.pg-seccion nav,.pg-estudio nav{max-width:1240px;margin:0 auto;padding:24px 32px}
+.pg-seccion nav a,.pg-estudio nav a{font-weight:600;color:#2b2118}
+.pg-seccion nav a:hover,.pg-estudio nav a:hover{color:#8a5420}
+
+/* Footer */
+.pg-seccion footer,.pg-estudio footer,.pg-revista .foot{background:transparent;color:#7d6b56;border-top:1px solid var(--line);font-size:13px}
+.pg-seccion footer a,.pg-estudio footer a,.pg-revista .foot a{color:#8a5420}
+.pg-seccion footer a:hover,.pg-estudio footer a:hover,.pg-revista .foot a:hover{text-decoration:underline}
+
+/* Buttons */
+.pg-seccion .btn,.pg-estudio .btn,.pg-estudio .bottom-bar .btn,.pg-seccion .pdf .dl{font-weight:600;letter-spacing:.14em;color:#fff8ea!important;background:#8a5420;border:1px solid #8a5420;border-radius:999px}
+.pg-seccion .btn:hover,.pg-estudio .btn:hover,.pg-estudio .bottom-bar .btn:hover,.pg-seccion .pdf .dl:hover{background:#6f4218;border-color:#6f4218;filter:none}
+.pg-seccion .btn-alt,.pg-estudio .btn-alt,.pg-estudio .bottom-bar .btn-alt,.pg-seccion .ep .btn.alt{font-weight:600;letter-spacing:.14em;color:#8a5420!important;background:transparent;border:1px solid rgba(138,84,32,.55);border-radius:999px}
+.pg-seccion .btn-alt:hover,.pg-estudio .btn-alt:hover,.pg-estudio .bottom-bar .btn-alt:hover,.pg-seccion .ep .btn.alt:hover{color:#6f4218!important;background:rgba(168,116,44,.12)}
+
+/* ---------- Section pages ---------- */
+.pg-seccion .hero{display:block;place-items:normal;min-height:0;text-align:left;color:var(--ink);background:none;overflow:visible}
+.pg-seccion #stars,.pg-seccion .curve{display:none}
+.pg-seccion .hero .in{width:100%;max-width:1240px;margin:0 auto;padding:118px 32px 8px}
+.pg-seccion .kicker,.pg-seccion .ep .num{font-weight:600;color:#8a5420}
+.pg-seccion h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,6vw,72px);line-height:1.05;letter-spacing:0;color:#2b2118;margin:14px 0 10px}
+.pg-seccion .latin{color:#8a5420}
+.pg-seccion .tr{color:#5a4a3a;max-width:46em;font-size:20px;line-height:1.5}
+.pg-seccion main{max-width:1240px;padding:44px 32px 90px}
+.pg-seccion .sec h2{font-family:var(--serif);font-weight:600;letter-spacing:0;font-size:clamp(32px,3.8vw,46px);line-height:1.1}
+.pg-seccion .vol .n{font-weight:600;color:#a8742c}
+.pg-seccion .card,.pg-seccion .paper,.pg-seccion .topic,.pg-seccion .empty,.pg-seccion .pdf,.pg-seccion .ep{background:var(--card);border:1px solid var(--edge);border-radius:22px;color:var(--ink);box-shadow:0 2px 10px rgba(90,65,30,.05)}
+.pg-seccion .card:hover,.pg-seccion .paper:hover,.pg-seccion .topic:hover{border-color:rgba(168,116,44,.55);box-shadow:0 18px 40px rgba(90,65,30,.12)}
+.pg-seccion .card.ghost{background:transparent;border-style:dashed}
+.pg-seccion .card .img{background:#2b2118}
+.pg-seccion .card .mm{background:radial-gradient(circle,#4a3724,#1a1410)}
+.pg-seccion .badge{font-weight:600;background:rgba(26,20,16,.78);border-color:rgba(224,185,108,.5);border-radius:999px}
+.pg-seccion .body h3,.pg-seccion .paper h3,.pg-seccion .topic .t-name,.pg-seccion .deck-row-title,.pg-seccion .empty h3{font-weight:600;letter-spacing:.02em}
+.pg-seccion .tag,.pg-seccion .toc a{font-weight:600;border-radius:999px}
+.pg-seccion .topic[aria-pressed="true"]{background:linear-gradient(170deg,#f6e7c8,#ecd6ab);border-color:#a8742c;color:#2b2118}
+.pg-seccion .topic[aria-pressed="true"] .t-desc{color:#5a4a3a}
+.pg-seccion .topic[aria-pressed="true"] .t-count{color:#7a4a1c}
+.pg-seccion .paper-thumb{border-radius:8px;box-shadow:0 14px 30px -18px rgba(90,65,30,.55)}
+.pg-seccion .note,.pg-seccion .ai-note{background:rgba(255,252,245,.7);border:1px solid var(--edge);border-radius:18px}
+.pg-seccion #deck-search{background:rgba(255,252,245,.85);border-color:rgba(168,116,44,.4);border-radius:999px;padding:12px 22px}
+.pg-seccion #deck-search:focus-visible{outline:2px solid #c9973f}
+.pg-seccion .deck-row-video:hover{color:#2b2118}
+/* Magazine PDF panel and podcast episode: were navy, now light panels */
+.pg-seccion .pdf h3,.pg-seccion .ep h3{font-weight:600;letter-spacing:.02em;color:#2b2118}
+.pg-seccion .pdf p,.pg-seccion .ep p{color:#5a4a3a}
+.pg-seccion .pdf .meta,.pg-seccion .ep .meta{color:#7d6b56}
+.pg-seccion .pdf .kicker{color:#8a5420}
+.pg-seccion .pdf .cov{box-shadow:0 26px 50px -22px rgba(60,40,15,.6),0 0 0 1px rgba(168,116,44,.35)}
+.pg-seccion .ep .in{border:0}
+.pg-seccion .yt{border-color:var(--edge);border-radius:16px}
+.pg-seccion .yt .play{background:rgba(26,20,16,.72)}
+
+/* ---------- Study articles ---------- */
+.pg-estudio .top{background:none;color:var(--ink)}
+.pg-estudio .crumb a{font-weight:600;color:#8a5420}
+.pg-estudio .crumb a:hover{color:#4f3110}
+.pg-estudio .article-head{padding-bottom:34px}
+.pg-estudio .badge{font-weight:600;color:#8a5420;border-color:rgba(138,84,32,.45);border-radius:999px;background:rgba(255,252,245,.6)}
+.pg-estudio h1{font-family:"HE Cormorant",Georgia,serif;font-weight:600;color:#2b2118}
+.pg-estudio .subtitle{color:#8a5420}
+.pg-estudio .byline{color:#5a4a3a}
+.pg-estudio .byline .fn a{color:#8a5420}
+.pg-estudio .byline .sep{color:#a8742c}
+.pg-estudio .head-rule{border-color:#a8742c}
+.pg-estudio main{max-width:860px;margin-bottom:56px;padding:52px 48px 30px;background:rgba(255,253,248,.8);border:1px solid var(--edge);border-radius:26px}
+.pg-estudio .nota-autor{background:#f6ecd9;border-radius:0 14px 14px 0}
+
+/* ---------- Magazine articles ---------- */
+.pg-revista .mast{background:rgba(250,245,235,.94);border-bottom-color:var(--line);color:#2b2118}
+.pg-revista .mast .brand{font-weight:600}
+.pg-revista .mast .brand svg *{stroke:#a8742c}
+.pg-revista .mast nav a,.pg-revista .mast .issue{font-weight:600;color:#6b5947}
+.pg-revista .mast nav a:hover,.pg-revista .mast .issue b{color:#8a5420}
+.pg-revista .progress{background:linear-gradient(90deg,#8a5420,#d8a955)}
+.pg-revista .cover{background:#1a1410}
+.pg-revista .cover .art{filter:sepia(.8) saturate(1.1) brightness(1.15)}
+.pg-revista .cover .shade{background:linear-gradient(180deg,rgba(20,14,8,.5),rgba(20,14,8,.35) 40%,rgba(20,14,8,.75))}
+.pg-revista #stars{display:none}
+.pg-revista .cover .sub,.pg-revista .verbum .es{color:#f0e4cb;text-shadow:0 1px 14px #1a1410}
+.pg-revista .pull.vulg{background:radial-gradient(ellipse at 50% 0%,#5a4126 0%,transparent 60%),linear-gradient(180deg,#2b2118,#1a1410)}
+.pg-revista .side-in{background:linear-gradient(180deg,#2f2318,#1a1410);border-radius:22px;overflow:hidden}
+.pg-revista .side-in::before{border-radius:17px}
+.pg-revista .bleed{background:linear-gradient(180deg,#1a1410,#4a3724)}
+.pg-revista .bleed figcaption{background:linear-gradient(transparent,rgba(20,14,8,.82))}
+.pg-revista .chart{background:radial-gradient(ellipse at 50% 40%,#4a3724,#2b2118 50%,#1a1410);border-radius:22px}
+.pg-revista .chart .node circle{fill:#2b2118}
+.pg-revista .chart .node.formal circle,.pg-revista .chart .node:hover circle,.pg-revista .chart .node:focus circle,.pg-revista .chart .node.on circle{fill:#d9b25f}
+.pg-revista .chart-card{background:rgba(26,20,16,.8);border-radius:14px}
+.pg-revista .tribunal,.pg-revista .greek-block{border-radius:18px}
+.pg-revista .tb,.pg-revista .tb-shared li{border-radius:14px}
+.pg-revista .tb-shared li,.pg-revista .vs,.pg-revista .toc a:hover{background:#fdf9f1}
+.pg-revista .prose{color:#2b2118}
+.pg-revista .opener .gold-text{background-image:linear-gradient(120deg,#8a5420,#c9973f 50%,#8a5420)}
+.pg-revista .viz svg{border-radius:22px}
+.pg-revista .viz rect[fill="#0a1330"]{fill:#2b2118}
+.pg-revista .viz stop[stop-color="#0a1330"]{stop-color:#2b2118}
+.pg-revista footer:not(.foot){background:linear-gradient(180deg,var(--paper) 0%,#cdb692 35%,#4a3724 75%,#1a1410 100%)}
+
+/* ---------- Interactive lesson: Las cuatro causas ---------- */
+html.pg-causas{--bg:#f6efe2;--bg2:#fcf8f0;--ink:#2b2118;--muted:#64523f;--rule:rgba(168,116,44,.3);--burg:#7a4a1c;--burg-ink:#fff8ea;--gold:#a8742c;--gold-soft:#eddcbc;
+  --c-mat:#9c4f17;--c-for:#235c9e;--c-efi:#ab3429;--c-fin:#6b41a3;--ok:#2c7536;--no:#ab3429;color-scheme:light}
+.pg-causas body{background:linear-gradient(180deg,#faf5eb,#f2e9d8);background-attachment:fixed}
+.pg-causas body::before{background:#fcf8f0}
+.pg-causas .start{background:#8a5420}
+.pg-causas .scroll{fill:#fdf9f1}
+.pg-causas .side{background:#fdf9f1}
+
+/* ---------- Mind-map viewer ---------- */
+.pg-mapa body{background:#f6efe2;color:#2b2118}
+.pg-mapa .top{border-bottom-color:var(--line);background:#fcf8f0}
+.pg-mapa .top a{font-weight:600;color:#8a5420}
+.pg-mapa .top h1{font-family:var(--serif);font-weight:600;letter-spacing:0;font-size:24px;color:#2b2118}
+.pg-mapa #vb{font-weight:600;color:#8a5420;border-color:rgba(138,84,32,.55);border-radius:999px}
+.pg-mapa #vp{border-radius:14px;box-shadow:0 20px 60px rgba(60,40,15,.5)}
+.pg-mapa .wait{color:#5a4a3a}
+.pg-mapa .ex{border-top-color:var(--line);background:linear-gradient(180deg,#faf5eb,#f2e9d8)}
+.pg-mapa .ex .kicker{font-weight:600;color:#8a5420}
+.pg-mapa .ex article,.pg-mapa .ex li{color:#3d3024}
+.pg-mapa .ex h2{font-weight:600;letter-spacing:.02em;color:#2b2118}
+.pg-mapa .ex h2 small,.pg-mapa .ex li::before,.pg-mapa .ex b{color:#8a5420}
+.pg-mapa .ex .rl{background:#a8742c}
+.pg-mapa .ex h2.key{border-top-color:var(--line)}
+.pg-mapa .ex .sum{border-left-color:#a8742c}
+
+/* ---------- Zoomable images: dark and warm, like the landing ---------- */
+html.pg-visor,.pg-visor body{background:#1a1410}
+.pg-visor header{background:#f6efe2;border-bottom:1px solid rgba(168,116,44,.4)}
+.pg-visor header a{color:#8a5420}
+.pg-visor h1{font-family:"HE Cinzel",Georgia,serif;font-weight:600;font-size:clamp(1rem,3.4vw,1.35rem);line-height:1.25;color:#2b2118}
+.pg-visor h1 span{font-family:"HE Inter",system-ui,sans-serif;font-weight:500;font-size:.62em;color:#8a5420}
+.pg-visor .hint{font-family:"HE Inter",system-ui,sans-serif;background:rgba(26,20,16,.72);color:#f3dfae}
+
+/* ---------- Greek paradigms (the blue and red marks keep their meaning) ---------- */
+html.pg-griego{--paper:#f6efe2;--panel:#fdf9f1;--ink:#2b2118;--soft:#64523f;--line:#e2d3b8;--rule:#cdb68e;--bar:#6b431d;--bar2:#f1e7d6}
+.pg-griego header{background:linear-gradient(180deg,#faf5eb,#f2e9d8);color:#2b2118;padding:26px 16px 18px}
+.pg-griego header h1{font-family:"HE Cinzel",Georgia,serif;font-size:1.6rem}
+.pg-griego header p{color:#5a4a3a}
+.pg-griego nav button{border-radius:999px}
+.pg-griego .block{border-radius:16px;overflow:hidden}
+.pg-griego table.pd thead th,.pg-griego table.pd th.rl,.pg-griego table.mini th{background:#f5ecdb}
+.pg-griego td.empty{background:repeating-linear-gradient(135deg,#fbf6ec,#fbf6ec 4px,#f3e9d7 4px,#f3e9d7 8px)}
+.pg-griego .toolbar button{background:#fdf9f1;border-radius:999px}
+
+@media (max-width:760px){
+  .pg-seccion footer a,.pg-estudio footer a{display:inline-block;line-height:2}
+  .pg-seccion nav,.pg-estudio nav{padding:20px 18px}
+  .pg-seccion .hero .in{padding:96px 18px 4px}
+  .pg-seccion main{padding:34px 18px 60px}
+  .pg-estudio main{margin:0 10px 40px;padding:32px 18px 20px;border-radius:20px}
+}
+@media print{.pg-seccion body::before,.pg-seccion body::after,.pg-estudio body::before,.pg-estudio body::after{display:none}}
